@@ -1,0 +1,35 @@
+.toggleTheme {
+  width: 250px;
+}
+
+.toggleTheme--active {
+  background-color: rgb(34, 34, 34);
+  color: #ffffff;
+}
+
+.symbolText--active {
+  color: #ff0000;
+}
+
+.cardContainer {
+  width: 400px;
+  height: 300px;
+  border: 2px solid green;
+  display: flex;
+  justify-content: space-between;
+  align-content: center;
+  align-items: center;
+  > div {
+    border: 2px solid red;
+    display: flex;
+    > p {
+      border: 2px solid black;
+      display: flex;
+      justify-content: center;
+    }
+  }
+}
+
+.hidden {
+  display: none !important;
+}
