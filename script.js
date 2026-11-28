@@ -81,8 +81,7 @@ workAdd.onclick = () => workFuncAdd();
 
 // Задача 4. Фильтр карточек по поиску
 
-let cardContainerInner = document.querySelector(".cardContainerInner");
-let cardContainerInnerP = cardContainerInner.querySelectorAll("p");
+let cardContainerInnerP = document.querySelectorAll(".cardContainer p");
 let cardFilterInput = document.querySelector(".cardFilter");
 
 function filterCard() {
@@ -98,12 +97,35 @@ cardFilterInput.oninput = () => filterCard();
 
 // Задача 5. Галерея с увеличением
 
-let barfGalleryImg = document.barfGallery.querySelectorAll("img");
+let barfGallery = document.querySelector(".barfGallery");
 let task05 = document.querySelector(".task05");
+let largeImage = document.createElement("img");
 
-barfGallery.onclick = () => {
-    barfGalleryImg.forEach((img) => {
-        // img.style
-        task05.append(img);
-    });
-}
+barfGallery.onclick = (event) => {
+  if (event.target.tagName === "IMG") {
+    largeImage.src = event.target.src;
+    if (!task05.contains(largeImage)) task05.append(largeImage);
+  }
+};
+
+// Задача 6. Форма с валидацией
+
+let submitButton = document.querySelector(".submitButton");
+let inputName = document.querySelector(".inputName");
+let inputEmail = document.querySelector(".inputEmail");
+let task06 = document.querySelector(".task06");
+let p06 = document.createElement("p");
+
+submitButton.onclick = (event) => {
+  if (inputName.value.trim() != "" && inputEmail.value.trim().includes("@") && inputEmail.value.trim().includes(".")) {
+    event.preventDefault();
+    p06.style.color = "#00ff15";
+    p06.textContent = "Успешно";
+    task06.append(p06);
+  } else {
+    p06.style.color = "#ff0000";
+    p06.textContent = "Форма заполнена некорректно!";
+    task06.append(p06);
+  }
+  p06.scrollIntoView({ behavior: "smooth" });
+};
